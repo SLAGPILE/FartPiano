@@ -75,8 +75,11 @@ output{font:700 1.6cqw monospace;display:grid;place-items:center;background:#0b1
 #pads button:nth-child(n+9){background:linear-gradient(#ffce7f,#c4853e)}
 #status{text-align:center;color:var(--cream);margin-top:12px;font-size:14px}
 #status:empty{display:none}
-footer{margin-top:2.45cqw;font-size:clamp(12px,1.3cqw,15px);color:#cee1ce}
-.downloads{gap:1.45em}
+footer{margin-top:1.2cqw;font-size:clamp(12px,1.3cqw,15px);color:#cee1ce}
+#releases{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:42px;font-weight:700;font-size:clamp(13px,1.52cqw,17px);text-decoration:none}
+#releases>span{color:var(--gold);white-space:nowrap;border-left:1px solid #fff0cf66;padding-left:.7em}
+#releases:hover{text-decoration:underline}
+dialog .downloads{gap:.9em 1.25em;margin:1.3em 0;flex-wrap:wrap;font-size:14px}
 a{color:var(--cream);text-underline-offset:.28em;text-decoration-color:#ffffff55}
 a:hover{color:var(--gold)}
 .hint{gap:5px}
@@ -87,7 +90,7 @@ dialog h2{color:var(--gold);font-size:32px;text-shadow:none}
 dialog form{float:right}
 dialog button{font-size:26px;line-height:1}
 dialog small{color:#b5d2c8}
-@media (pointer:coarse){.hint{display:none}.downloads{margin:auto}}
+@media (pointer:coarse){.hint{display:none}footer{justify-content:center}}
 @media(max-width:680px) and (orientation:portrait),(max-width:530px){
   main{width:96vw;padding:12px 0}
   body:after{opacity:.3}
@@ -123,8 +126,8 @@ dialog small{color:#b5d2c8}
   #pads{grid-template-columns:repeat(4,1fr);gap:1cqw}
   #pads button{font-size:3.3cqw}
   .white,.black{font-size:2.8cqw;padding-bottom:4cqw}
-  .downloads{gap:1.15em;margin:auto}
-  footer{margin:15px 0 3px;font-size:clamp(11px,3.2cqw,14px)}
+  footer{margin:6px 0 0;justify-content:center}
+  #releases{font-size:clamp(12px,3.6cqw,15px)}
 }
 @media(orientation:landscape) and (max-height:540px){
   main{width:min(95vw,161svh);padding:4px 0}
@@ -133,8 +136,9 @@ dialog small{color:#b5d2c8}
   .maker{font-size:12px}
   .actions{font-size:12px}
   #demo{padding:.35em .95em}
-  footer{font-size:11px;margin-top:8px}
-  .hint{display:none}.downloads{margin:auto}
+  footer{margin-top:2px;justify-content:center}
+  #releases{min-height:26px;font-size:12px}
+  .hint{display:none}
   .metal{grid-template-columns:19cqw 1fr 39cqw;grid-template-rows:7cqw 10cqw;padding:1cqw 2cqw;gap:.8cqw 1.5cqw}
   .picture{grid-row:1/3;width:17.3cqw;margin:auto}
   .title{grid-column:2}h1{font-size:5.6cqw}

@@ -3,6 +3,15 @@ const http=require('node:http'), path=require('node:path'), fs=require('node:fs'
 const root=path.resolve("docs");
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
 const prefix='/FartPiano/';
+const releaseURL='https://github.com/SLAGPILE/FartPiano/releases';
+async function checkReleaseLink(page){
+  const link=page.getByRole('link',{name:/Get VST or Android app version/});
+  assert(await link.isVisible());
+  assert.equal(await link.getAttribute('href'),releaseURL);
+  assert.equal(await link.getAttribute('target'),'_blank');
+  assert((await link.getAttribute('rel')).includes('noopener'));
+  assert(await link.evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+}
 const requests=[];
 const server=http.createServer((req,res)=>{
   const key=req.url.split('?')[0].slice(prefix.length)||'index.html';
@@ -26,6 +35,7 @@ const server=http.createServer((req,res)=>{
       page.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
       await page.goto(file?require("node:url").pathToFileURL(path.resolve('build/FartPiano.html')).href:url);
       await page.locator('#demo:enabled').waitFor();
+      await checkReleaseLink(page);
       return page;
     };
     const shot=async(page,file)=>{
@@ -46,6 +56,15 @@ const server=http.createServer((req,res)=>{
     }
     const local=await open(1280,800,true);
     await shot(local,'download');
+    await local.context().route(releaseURL,route=>route.fulfill({contentType:'text/html',body:'Releases'}));
+    const popup=local.context().waitForEvent('page');
+    await local.locator('#releases').click();
+    const releasePage=await popup;
+    await releasePage.waitForURL(releaseURL,{timeout:4000});
+    await releasePage.close();
+    await local.locator('#help').click();
+    for(const id of ['android','windows','source'])assert(await local.locator('#'+id).isVisible());
+    await local.keyboard.press('Escape');
     await tests(p,local,open,shot);
     const deployed=await browser.newPage({serviceWorkers:'block'});
     await deployed.route('**/*',route=>{
@@ -56,6 +75,7 @@ const server=http.createServer((req,res)=>{
     });
     await deployed.goto('https://slagpile.github.io/FartPiano/');
     await deployed.locator('#demo:enabled').waitFor();
+    await checkReleaseLink(deployed);
     assert.equal(await deployed.locator('#android').getAttribute('href'),'https://github.com/slagpile/FartPiano/releases/latest/download/FartPiano.apk');
     assert.equal(await deployed.locator('#windows').getAttribute('href'),'https://github.com/slagpile/FartPiano/releases/latest/download/FartPiano-Windows-VST3.zip');
     await shot(deployed,'pages');
