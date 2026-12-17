@@ -35,8 +35,11 @@ def assemble(temp, sign):
     shutil.copyfile(root/"assets/Porcelain.png",resources/"drawable-nodpi/porcelain.png")
     assets=temp/"assets"
     assets.mkdir()
-    for f in ("assets/bank.bin","demo/score.csv","licenses/SAMPLES.txt","LICENSE"):
-        shutil.copy(root/f,assets)
+    shutil.copyfile(root/"assets/bank.bin",assets/"bank.bin")
+    # Make packaged text independent of Git's platform-specific checkout settings.
+    for f in ("demo/score.csv","licenses/SAMPLES.txt","LICENSE"):
+        source=root/f
+        (assets/source.name).write_bytes(source.read_text(encoding="utf-8").encode("utf-8"))
     aapt = build / ("aapt2"+ext)
     run(aapt,"compile","--dir",resources,"-o",temp/"resources.zip")
     apk = temp/"base.apk"
