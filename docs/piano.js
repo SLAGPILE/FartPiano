@@ -396,19 +396,6 @@
   short.addEventListener('change',buildKeys);
   buildKeys();
   show(0);
-  // Derive links from the deployed project URL. No hard-coded personal GitHub account.
-  const repo=location.pathname.split('/').filter(Boolean)[0];
-  const account=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
-  if(account && repo && /^[a-z0-9_.-]+$/i.test(repo)){
-    const home='https://github.com/'+account[1]+'/'+repo;
-    for(const id of ['android','windows']){
-      const link=$(id);
-      link.href=home+'/releases/latest/download/'+link.getAttribute('href').slice(2);
-    }
-    $('source').href=home;
-  }else if(location.protocol!=='file:'){
-    document.querySelector('.downloads').hidden=true;
-  }
   async function load(){
     if(window.EMBEDDED_BANK){
       const hex=window.EMBEDDED_BANK;

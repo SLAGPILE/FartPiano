@@ -25,6 +25,13 @@ async function checkReleaseLink(page){
   assert.equal(await link.getAttribute('target'),'_blank');
   assert((await link.getAttribute('rel')).includes('noopener'));
   assert(await link.evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+  const assets={android:'FartPiano.apk',windows:'FartPiano-Windows-VST3.zip',source:'FartPiano-source.zip'};
+  for(const [id,filename] of Object.entries(assets)){
+    const download=page.locator('dialog #'+id);
+    assert.equal(await download.getAttribute('href'),releaseURL+'/latest/download/'+filename);
+    assert.equal(await download.getAttribute('rel'),'noopener noreferrer');
+    assert.equal(await download.getAttribute('target'),'_blank');
+  }
 }
 const requests=[];
 const server=http.createServer((req,res)=>{
@@ -93,8 +100,6 @@ const server=http.createServer((req,res)=>{
     await deployed.goto('https://slagpile.github.io/FartPiano/');
     await deployed.locator('#demo:enabled').waitFor();
     await checkReleaseLink(deployed);
-    assert.equal(await deployed.locator('#android').getAttribute('href'),'https://github.com/slagpile/FartPiano/releases/latest/download/FartPiano.apk');
-    assert.equal(await deployed.locator('#windows').getAttribute('href'),'https://github.com/slagpile/FartPiano/releases/latest/download/FartPiano-Windows-VST3.zip');
     await shot(deployed,'pages');
     assert.deepEqual(errs,[]);
   }finally{await browser?.close();server.close()}

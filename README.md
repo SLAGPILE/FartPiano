@@ -6,6 +6,8 @@
 
 ## Web
 
+You can also [download the standalone player](https://github.com/SLAGPILE/FartPiano/releases/latest/download/FartPiano.html). Open the HTML file in a browser to play offline. All 12 sounds are built in. The download links in **How to play** connect to GitHub.
+
 Tap a key or press **Play demo**. On a computer, play with **A** through **;** and use **Z** and **X** to change octaves. Try **Pads** for one-shot sounds. Drag a knob to adjust it or double-click to reset it. **Flush** stops playback.
 
 Press **Rec** and play for up to a minute. Press **Stop** and **Save WAV** before leaving the page. Your take stays in the browser, which never needs microphone access. The player caches its files for offline use in supported browsers. If an in-app browser blocks sound, open the link in Safari or Chrome.
@@ -38,6 +40,8 @@ Click a key to audition the sound. Turn **Tune** to transpose new notes by ±24 
 **MIDI** · Note 60 plays a sample at its prepared speed. Notes 24–35, C0–B0 in Live, select presets 1–12. Place a switch just ahead of its musical note. The selection stays active until changed. Sustain and ±2 semitones of pitch bend are supported. Try [the demo MIDI](demo/Fart%20Piano.mid) at 120 BPM.
 
 ## Source and credits
+
+The [latest release](https://github.com/SLAGPILE/FartPiano/releases/latest) includes both demo videos, the MIDI file, the WAV master, source code and SHA-256 checksums.
 
 See [BUILD.md](BUILD.md) for builds, tests and demo renders. The Android app uses the platform audio API. The Windows plug-in uses [JUCE 8.0.10](https://github.com/juce-framework/JUCE/tree/3af3ce009f6a02f6fa651008fffb5b41743a9fab). Both share the same sample bank.
 
