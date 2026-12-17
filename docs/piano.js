@@ -66,6 +66,13 @@
     if(!pcm) return false;
     try {
       if(!audio || audio.state==='closed'){
+        // Request media playback on the first user gesture so iOS Silent Mode can allow music.
+        try {
+          const session=navigator.audioSession;
+          if(session) session.type='playback';
+        } catch {
+          // Some browsers expose a read-only session. Keep using ordinary Web Audio.
+        }
         const Audio=window.AudioContext || window.webkitAudioContext;
         audio=new Audio({latencyHint:'interactive'});
         bus=connect(audio,settings);

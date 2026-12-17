@@ -33,6 +33,41 @@ async function checkReleaseLink(page){
     assert.equal(await download.getAttribute('target'),'_blank');
   }
 }
+async function checkAudioSession(browser,url){
+  for(const mode of ['supported','read-only','missing']){
+    const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+    try{
+      await page.addInitScript(mode=>{
+        window.audioEvents=[];
+        const session={
+          set type(value){
+            audioEvents.push(value);
+            if(mode==='read-only')throw new TypeError('Read-only session');
+          }
+        };
+        Object.defineProperty(navigator,'audioSession',{value:mode==='missing'?undefined:session});
+        window.AudioContext=class extends AudioContext {
+          constructor(options){
+            super(options);
+            audioEvents.push('context');
+            window.testContext=this;
+          }
+        };
+      },mode);
+      await page.goto(url);
+      await page.locator('#demo:enabled').waitFor();
+      assert.deepEqual(await page.evaluate(()=>window.audioEvents),[]);
+      await page.locator('#keys .white').first().tap();
+      await page.waitForFunction(()=>window.testContext?.currentTime>0,{},{timeout:4000});
+      await page.locator('#demo').tap();
+      assert.deepEqual(await page.evaluate(()=>window.audioEvents),
+        mode==='missing'?['context']:['playback','context']);
+      assert.equal(await page.locator('#status').innerText(),'');
+      assert.match(await page.locator('#demo').innerText(),/Stop demo/);
+    }finally{await page.close();}
+  }
+  console.log('First tap requests playback before audio starts. Read-only and absent APIs work.');
+}
 const requests=[];
 const server=http.createServer((req,res)=>{
   const key=req.url.split('?')[0].slice(prefix.length)||'index.html';
@@ -90,6 +125,7 @@ const server=http.createServer((req,res)=>{
     for(const id of ['android','windows','source'])assert(await local.locator('#'+id).isVisible());
     await local.keyboard.press('Escape');
     await tests(p,local,open,shot);
+    await checkAudioSession(browser,url);
     const deployed=await browser.newPage({serviceWorkers:'block'});
     await deployed.route('**/*',route=>{
       const url=new URL(route.request().url());
