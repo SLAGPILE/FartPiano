@@ -1,0 +1,36 @@
+# Fart Piano
+
+**SLAGPILE** · A 24-voice sampler for Android and Windows VST3. Twelve sounds, four knobs, and a surprisingly useful kick drum.
+
+![Fart Piano on Android in landscape with the demo playing](docs/android.png)
+
+## Android
+
+Install the signed `FartPiano.apk` on Android 8.0 or later. The package ID is `com.slagpile.fartpiano`. It runs offline with no account, ads, analytics or requested permissions.
+
+- Play chords with multiple fingers. Slide across the keys, or use **OCT −** and **OCT +** to shift the keyboard. Landscape mode gives you more keys.
+- Tap the display for a preset list or use buttons **01–12**. Switch to **PADS** for one-shot sounds.
+- Drag a knob vertically to adjust it. Double-tap it to reset.
+- **DEMO** plays the 20-second arrangement *Worth Every Scent*. **FLUSH** stops everything.
+- **REC** captures up to 60 seconds of the instrument's output in memory. Tap **STOP** and **PLAY** to listen. Use **SAVE WAV** to keep the take before closing the app. The Android document picker lets you choose the destination. Audio is mono, 48 kHz, 16-bit PCM.
+- Tap the toilet artwork for help.
+
+![One-shot pads](docs/pads.png)
+
+The app does not use the microphone or access personal files. A recording only leaves the app if you choose to save it. A storage provider you choose may sync your WAV. The app stops playback when it leaves the foreground.
+
+## Windows x64
+
+Copy the extracted `Fart Piano.vst3` to a VST3 folder scanned by your DAW. Keep one copy installed. In Ableton Live, rescan under **Settings → Plug-Ins**, then add **SLAGPILE → Fart Piano** to a MIDI track. All samples are embedded. The Windows binary is unsigned.
+
+![SLAGPILE Fart Piano VST3 editor](docs/windows.png)
+
+Click a key to audition the sound. Turn **Tune** to transpose new notes by ±24 semitones. **Tone** adjusts high-frequency roll-off, **Release** sets the fade after key-up, and **Level** controls output. Each sound plays once. The samples intentionally vary in pitch.
+
+**MIDI** · Note 60 plays a sample at its prepared speed. Notes 24–35, C0–B0 in Live, select presets 1–12. Place a switch just ahead of its musical note. The selection stays active until changed. Sustain and ±2 semitones of pitch bend are supported. Try [the demo MIDI](demo/Fart%20Piano.mid) at 120 BPM.
+
+## Source and credits
+
+See [BUILD.md](BUILD.md) for builds, tests and demo renders. The Android app uses the platform audio API. The Windows plug-in uses [JUCE 8.0.10](https://github.com/juce-framework/JUCE/tree/3af3ce009f6a02f6fa651008fffb5b41743a9fab). Both share the same sample bank.
+
+Code by SLAGPILE, released under [GNU AGPL version 3](LICENSE). See [sample credits](licenses/SAMPLES.txt) for the CC0 recordings. The enamel illustration was generated for this instrument. Component credits and source links are in [NOTICES.md](NOTICES.md).

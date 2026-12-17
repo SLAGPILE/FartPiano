@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Fart Piano</string>
+    <string name="developer">SLAGPILE</string>
+    <color name="teal">#102C2D</color>
+    <style name="PianoTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/teal</item>
+        <item name="android:navigationBarColor">@color/teal</item>
+        <item name="android:statusBarColor">@color/teal</item>
+        <item name="android:colorAccent">#FFC66E</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

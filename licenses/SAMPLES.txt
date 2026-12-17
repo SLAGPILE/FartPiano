@@ -1,0 +1,50 @@
+Fart Piano by SLAGPILE
+Source recordings for this release are CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The recordings were obtained through https://fartsoundboard.com/download/
+and checked against the original Freesound entries below. Only the listed
+recordings were used. The archive as a whole is not distributed here.
+
+The sampler uses mono 48 kHz edits. Processing includes trimming,
+filtering, resampling, gain adjustment and fades. The kick and snare
+combine several recordings.
+
+01 Grand Fart — Squallar1
+https://freesound.org/people/Squallar1/sounds/672206/
+
+02 Brass Blast — deleted_user_1391979
+https://freesound.org/people/deleted_user_1391979/sounds/94989/
+
+03 Tiny Toot — 1UpArcade
+https://freesound.org/people/1UpArcade/sounds/316978/
+
+04 Subwoofer — Breviceps
+https://freesound.org/people/Breviceps/sounds/445999/
+
+05 Wet Wipe — maker666
+https://freesound.org/people/maker666/sounds/381948/
+
+06 Falsetto — deleted_user_2104797
+https://freesound.org/people/deleted_user_2104797/sounds/324519/
+
+07 Brown Note — BipolarBad
+https://freesound.org/people/BipolarBad/sounds/695557/
+
+08 Air Biscuit — SamsterBirdies
+https://freesound.org/people/SamsterBirdies/sounds/645339/
+
+09 Butt Kick — BipolarBad and deleted_user_2104797
+https://freesound.org/people/BipolarBad/sounds/695557/
+https://freesound.org/people/deleted_user_2104797/sounds/324520/
+
+10 Snare Spray — Gerent and Cheeseman2354
+https://freesound.org/people/Gerent/sounds/558386/
+https://freesound.org/people/Gerent/sounds/558385/
+https://freesound.org/people/Cheeseman2354/sounds/790704/
+
+11 Hi-Splat — Gerent
+https://freesound.org/people/Gerent/sounds/558385/
+
+12 Rim Shart — mefrancis13
+https://freesound.org/people/mefrancis13/sounds/117606/
