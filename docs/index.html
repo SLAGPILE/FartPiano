@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b302f">
+  <meta name="description" content="Play the Fart Piano by SLAGPILE. Twelve sounds, a playable keyboard, drum pads and a WAV recorder. Works in your browser.">
+  <title>Fart Piano · SLAGPILE</title>
+  <link rel="icon" href="./porcelain.webp">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="stylesheet" href="./piano.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="maker"><svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 15h5m4-8v16m6-22v28m6-23v18m6-14v10m4-5h5"/></svg>SLAGPILE</div>
+      <div class="actions">
+        <button id="help" aria-label="How to play"><span class="question">?</span><span>How to play</span></button>
+        <button id="demo" disabled>▶ &nbsp;Play demo</button>
+      </div>
+    </header>
+    <section id="piano" aria-label="Fart Piano">
+      <div class="metal">
+        <i class="screw lt"></i><i class="screw lb"></i><i class="screw rt"></i><i class="screw rb"></i>
+        <div class="picture"><img src="./porcelain.webp" draggable="false" alt="A porcelain toilet in orbit, blowing a puff of gas"></div>
+        <div class="title"><h1>Fart Piano</h1><div class="stripes" aria-hidden="true"></div></div>
+        <div class="lcd">
+          <div class="readout">
+            <small>PRESET <b id="num">01</b></small>
+            <strong id="sound">Grand Fart</strong>
+            <canvas width="400" height="104" aria-hidden="true"></canvas>
+            <select id="choices" aria-label="Sound preset"></select>
+          </div>
+          <button id="prev" aria-label="Previous preset">‹</button>
+          <button id="next" aria-label="Next preset">›</button>
+        </div>
+        <div id="dials"></div>
+      </div>
+      <div class="console">
+        <div id="presets" role="group" aria-label="Preset switches"></div>
+        <div class="controls">
+          <div class="group">
+            <button id="mode" aria-label="Switch to pads">Pads</button>
+            <button id="down" aria-label="Octave down">Oct −</button>
+            <button id="up" aria-label="Octave up">Oct +</button>
+            <button id="flush">Flush</button>
+          </div>
+          <div class="group">
+            <button id="rec" aria-label="Record a take"><span>●</span> Rec</button>
+            <button id="play" disabled>Play</button>
+            <button id="save" disabled>Save WAV</button>
+            <output id="clock" aria-live="off">00:00</output>
+          </div>
+        </div>
+      </div>
+      <div id="bed">
+        <div id="keys" role="group" aria-label="Piano keyboard"></div>
+        <div id="pads" role="group" aria-label="One-shot pads" hidden></div>
+      </div>
+    </section>
+    <div role="status" id="status">Loading the 12 sounds…</div>
+    <footer>
+      <span class="hint">Use <kbd>A</kbd> to <kbd>;</kbd> to play &nbsp; · &nbsp; <kbd>Z</kbd> <kbd>X</kbd> for octaves</span>
+      <div class="downloads">
+        <a id="android" href="./FartPiano.apk" download>Android APK ↓</a>
+        <a id="windows" href="./FartPiano-Windows-VST3.zip" download>Windows VST3 ↓</a>
+        <a id="source" href="./FartPiano-source.zip">Source</a>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="guide">
+    <form method="dialog"><button aria-label="Close instructions">×</button></form>
+    <h2 id="guide">How to play</h2>
+    <p>Tap, slide or play chords on the keys. Pick a sound with a numbered switch or the preset display. <b>Pads</b> triggers each sound once.</p>
+    <p>Drag a knob up or down. Double-tap to reset. On a computer, use the letter keys printed on the piano. <b>Z</b> and <b>X</b> shift octaves.</p>
+    <p><b>Rec</b> captures up to 60 seconds of your playing. Press <b>Stop</b>, then <b>Play</b> or <b>Save WAV</b>. Save before you leave the page. <b>Flush</b> stops all sound.</p>
+    <p>Turn up media volume if you hear nothing. If the social app’s built-in browser blocks audio, open the page in Safari or Chrome.</p>
+    <small>SLAGPILE · No microphone or account needed. Your recording stays on this device.</small>
+  </dialog>
+  <noscript>Turn on JavaScript to play the piano.</noscript>
+  <script src="./score.js"></script>
+  <script src="./piano.js"></script>
+</body>
+</html>

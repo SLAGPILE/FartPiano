@@ -1,6 +1,14 @@
 # Fart Piano
 
-**SLAGPILE** · A 24-voice sampler for Android and Windows VST3. Twelve sounds, four knobs, and a surprisingly useful kick drum.
+**SLAGPILE** · Twelve sounds, four knobs, and a surprisingly useful kick drum.
+
+**[▶ Play Fart Piano in your browser](https://slagpile.github.io/FartPiano/)** · [Android APK](https://github.com/SLAGPILE/FartPiano/releases/latest/download/FartPiano.apk) · [Windows VST3](https://github.com/SLAGPILE/FartPiano/releases/latest/download/FartPiano-Windows-VST3.zip)
+
+## Web
+
+Tap a key or press **Play demo**. On a computer, play with **A** through **;** and use **Z** and **X** to change octaves. Try **Pads** for one-shot sounds. Drag a knob to adjust it or double-click to reset it. **Flush** stops playback.
+
+Press **Rec** and play for up to a minute. Press **Stop** and **Save WAV** before leaving the page. Your take stays in the browser, which never needs microphone access. The player caches its files for offline use in supported browsers. If an in-app browser blocks sound, open the link in Safari or Chrome.
 
 ![Fart Piano on Android in landscape with the demo playing](docs/android.png)
 
@@ -32,5 +40,7 @@ Click a key to audition the sound. Turn **Tune** to transpose new notes by ±24 
 ## Source and credits
 
 See [BUILD.md](BUILD.md) for builds, tests and demo renders. The Android app uses the platform audio API. The Windows plug-in uses [JUCE 8.0.10](https://github.com/juce-framework/JUCE/tree/3af3ce009f6a02f6fa651008fffb5b41743a9fab). Both share the same sample bank.
+
+The browser version uses the Web Audio API and the same 12 sounds. See [web publishing instructions](BUILD.md#web) for local testing and GitHub Pages setup.
 
 Code by SLAGPILE, released under [GNU AGPL version 3](LICENSE). See [sample credits](licenses/SAMPLES.txt) for the CC0 recordings. The enamel illustration was generated for this instrument. Component credits and source links are in [NOTICES.md](NOTICES.md).

@@ -2,6 +2,17 @@
 
 Run all commands at the repository root. Outputs stay under `build/`. No release credentials are included. The prebuilt sample bank and artwork are sufficient to compile both targets.
 
+## Web
+
+The complete static player is in `docs/`. It works under a project subpath with no application server or third-party scripts.
+
+1. Serve the checkout locally with `python -m http.server 8080 --bind 127.0.0.1 --directory docs`. Open [localhost](http://127.0.0.1:8080/) and tap a key to start audio.
+2. After edits to the player, score, names or bank, run `python tools/web.py`. This updates the cache version and generates a standalone `build/FartPiano.html`. Use `--art` with FFmpeg if the source illustration changes. Commit the updated files under `docs/`.
+3. The planned repository is `SLAGPILE/FartPiano`. For GitHub Pages, select **Settings → Pages → Deploy from a branch → main → /docs**. Enable HTTPS. The default project URL is `https://slagpile.github.io/FartPiano/`. Update the README links if the owner or repository changes.
+4. Attach `FartPiano.apk`, `FartPiano-Windows-VST3.zip` and `FartPiano-source.zip` to the latest public GitHub release. The website derives release links from the Pages URL. The standalone player uses those files beside the HTML instead.
+
+An optional browser smoke test is available as `node tests/web.cjs` with Playwright and Chromium installed. Set `CHROME_EXE` to use a local Chrome executable. Run `python tools/web.py` first to build the standalone copy. The tests serve only the website folder on the loopback interface.
+
 ## Android
 
 Use Python 3.10+, JDK 17, Android SDK platform 36 and Android SDK Build Tools 36.0.0. Set `JAVA_HOME` and `ANDROID_HOME` to the JDK and SDK roots. The build uses aapt2, javac, D8, zipalign and apksigner directly. It needs no Maven dependencies. There are no native libraries, so one APK serves all supported Android ABIs.
