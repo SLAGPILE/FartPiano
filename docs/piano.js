@@ -411,8 +411,10 @@
   }
   async function load(){
     if(window.EMBEDDED_BANK){
-      const bytes=atob(window.EMBEDDED_BANK);
-      return Uint8Array.from(bytes,ch=>ch.charCodeAt(0)).buffer;
+      const hex=window.EMBEDDED_BANK;
+      const bytes=new Uint8Array(hex.length/2);
+      for(let i=0;i<bytes.length;i++)bytes[i]=parseInt(hex.slice(2*i,2*i+2),16);
+      return bytes.buffer;
     }
     const response=await fetch('./bank.bin');
     if(!response.ok)throw Error('Sample bank unavailable');
