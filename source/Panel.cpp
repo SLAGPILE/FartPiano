@@ -138,7 +138,7 @@ void plate(G& g){
         const float y=34+i*7;
         line(g,i==0?orange:i==1?c(0xd89c3e):c(0x266561),750,y,930,y,5);
     }
-    label(g,"SLAGPILE",{743,52,194,26},18,ink,"Arial",Font::bold,Justification::centred,.25f);
+    label(g,"PORCELAIN AUDIO",{743,52,194,26},16,ink,"Arial",Font::bold,Justification::centred,.105f);
     grad(g,{391,91,542,100},0x87745c,0xffefcf,10);
     grad(g,{393,92,538,96},0x131513,0x46443a,9);
     grad(g,{398,97,528,85},0x010909,0x132d2b,6);

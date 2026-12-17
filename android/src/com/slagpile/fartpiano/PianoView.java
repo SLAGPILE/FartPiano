@@ -160,12 +160,14 @@ final class PianoView extends View {
         text(c,"Fart Piano",tx,titleH*.435f+1.6f,tw,size,LOGO,0xff732916);
         text(c,"Fart Piano",tx,titleH*.435f,tw,size,LOGO,RED);
         float by=titleH*.827f;
-        text(c,"S L A G P I L E",tx,by,tw*.48f,Math.min(14,titleH*.185f),BOLD,INK);
+        brush.setLetterSpacing(.09f);
+        text(c,"PORCELAIN AUDIO",tx,by,tw*.61f,Math.min(14,titleH*.185f),BOLD,INK);
+        brush.setLetterSpacing(0f);
         for(int i=0;i<3;i++){
             int col=i==0?RED:i==1?0xffc3852d:0xff296c63;
             float y=by+(i-1)*3;
-            box(c,display.left,y,tx-tw*.26f,y+2,0,col);
-            box(c,tx+tw*.26f,y,display.right,y+2,0,col);
+            box(c,display.left,y,tx-tw*.33f,y+2,0,col);
+            box(c,tx+tw*.33f,y,display.right,y+2,0,col);
         }
         box(c,display.left-2,display.top-2,display.right+2,display.bottom+2,6,0xff80684f);
         gradient(c,display.left,display.top,display.right,display.bottom,5,0xff031311,0xff163431);
@@ -354,7 +356,7 @@ final class PianoView extends View {
         if(y>=ky){finger(id,x,y);return;}
         if(x>=edge && x<display.left-6 && y>=10 && y<=display.bottom){
             new AlertDialog.Builder(host).setTitle("Fart Piano  ·  SLAGPILE")
-                .setMessage("Play chords with multiple fingers. Tap PADS for one-shot percussion or the display for a preset list. Drag knobs vertically, or double-tap to reset. FLUSH stops playback.\n\nREC captures up to 60 seconds of the instrument. Use SAVE WAV before closing the app. No microphone, network or account required.\n\nVersion 1.0.2  ·  GNU AGPLv3\nCC0 recordings from Freesound. Credits and license texts are included in the app assets.")
+                .setMessage("Play chords with multiple fingers. Tap PADS for one-shot percussion or the display for a preset list. Drag knobs vertically, or double-tap to reset. FLUSH stops playback.\n\nREC captures up to 60 seconds of the instrument. Use SAVE WAV before closing the app. No microphone, network or account required.\n\nVersion 1.0.3  ·  GNU AGPLv3\nCC0 recordings from Freesound. Credits and license texts are included in the app assets.")
                 .setPositiveButton("Close",null).show();
             return;
         }

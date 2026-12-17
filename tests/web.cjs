@@ -6,6 +6,11 @@ const prefix='/FartPiano/';
 const releaseURL='https://github.com/SLAGPILE/FartPiano/releases';
 const creatorURL='https://x.com/SLAGPILE';
 async function checkReleaseLink(page){
+  const plate=page.locator('#piano .plate-brand');
+  assert(await plate.isVisible());
+  assert.equal(await plate.textContent(),'PORCELAIN AUDIO');
+  assert(await plate.evaluate(el=>el.scrollWidth<=el.clientWidth+1 &&
+    el.getBoundingClientRect().bottom<=document.querySelector('.lcd').getBoundingClientRect().top));
   const credit=page.locator('footer').getByRole('link',{name:/Made by SLAGPILE on X/});
   assert(await credit.isVisible());
   assert.equal((await credit.textContent()).trim(),'Made by SLAGPILE');
