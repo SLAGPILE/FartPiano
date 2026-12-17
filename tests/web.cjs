@@ -4,7 +4,16 @@ const root=path.resolve("docs");
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
 const prefix='/FartPiano/';
 const releaseURL='https://github.com/SLAGPILE/FartPiano/releases';
+const creatorURL='https://x.com/SLAGPILE';
 async function checkReleaseLink(page){
+  const credit=page.locator('footer').getByRole('link',{name:/Made by SLAGPILE on X/});
+  assert(await credit.isVisible());
+  assert.equal((await credit.textContent()).trim(),'Made by SLAGPILE');
+  assert.equal(await credit.getAttribute('href'),creatorURL);
+  assert.equal(await credit.getAttribute('target'),'_blank');
+  assert.equal(await credit.getAttribute('rel'),'noopener noreferrer');
+  assert(!(await page.locator('header').textContent()).includes('SLAGPILE'));
+  assert(await credit.evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('#piano').getBoundingClientRect().bottom));
   const link=page.getByRole('link',{name:/Get VST or Android app version/});
   assert(await link.isVisible());
   assert.equal(await link.getAttribute('href'),releaseURL);
@@ -56,12 +65,15 @@ const server=http.createServer((req,res)=>{
     }
     const local=await open(1280,800,true);
     await shot(local,'download');
-    await local.context().route(releaseURL,route=>route.fulfill({contentType:'text/html',body:'Releases'}));
-    const popup=local.context().waitForEvent('page');
-    await local.locator('#releases').click();
-    const releasePage=await popup;
-    await releasePage.waitForURL(releaseURL,{timeout:4000});
-    await releasePage.close();
+    for (const [selector,target] of [['#releases',releaseURL],['footer .maker',creatorURL]]) {
+      await local.context().route(target,route=>route.fulfill({contentType:'text/html',body:'Link test'}));
+      const popup=local.context().waitForEvent('page',{timeout:4000});
+      await local.locator(selector).click();
+      const externalPage=await popup;
+      await externalPage.waitForURL(target,{timeout:4000});
+      assert.equal(await externalPage.evaluate(()=>window.opener),null);
+      await externalPage.close();
+    }
     await local.locator('#help').click();
     for(const id of ['android','windows','source'])assert(await local.locator('#'+id).isVisible());
     await local.keyboard.press('Escape');

@@ -12,8 +12,12 @@ button:focus-visible,a:focus-visible,.readout:focus-within,[role=slider]:focus-v
 header,footer,.actions,.maker,.group,.downloads,.controls,.lcd,.title,.console,.hint,#help{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:16px;margin-inline:1%}
 header{margin-bottom:clamp(12px,2.3cqw,27px)}
-.maker{font-size:clamp(14px,2cqw,22px);letter-spacing:.18em;font-weight:900;gap:.5em}
-.maker svg{width:1.9em;color:var(--gold)}
+.maker{font-size:clamp(12px,1.34cqw,15px);gap:.36em;white-space:nowrap;text-decoration:none;color:inherit;position:relative}
+.maker::before{content:'';position:absolute;inset:-10px -4px}
+.maker::after{content:'↗';color:var(--gold)}
+.maker b{letter-spacing:.11em;color:var(--cream)}
+.maker:hover b,.maker:focus-visible b{color:var(--gold);text-decoration:underline}
+.maker svg{width:1.45em;color:var(--gold);margin-right:.2em}
 .actions{gap:clamp(12px,2.6cqw,34px);font-size:clamp(14px,1.6cqw,17px)}
 #help{gap:7px;font-weight:600}
 .question{font-weight:700;display:inline-grid;place-items:center;border:1.5px solid;border-radius:50%;width:1.32em;height:1.32em}
@@ -30,8 +34,7 @@ header{margin-bottom:clamp(12px,2.3cqw,27px)}
 .picture img{display:block;width:100%;border-radius:.45cqw;pointer-events:none}
 .title{gap:2cqw;justify-content:space-between}
 h1,h2{font:bold italic 6.9cqw/.95 Georgia,'Times New Roman',serif;letter-spacing:-.055em;color:#c4481c;text-shadow:0 .21cqw #742b13,0 .34cqw #fff4ce;white-space:nowrap;margin:0}
-.stripes{width:32%;height:2.35cqw;background:linear-gradient(#c84a22 0 24%,transparent 24% 38%,#dfa342 38% 62%,transparent 62% 76%,#266962 76%);position:relative;top:-1.1cqw}
-.stripes:after{content:'SLAGPILE';display:block;position:absolute;top:2.8cqw;font-weight:900;font-size:1.52cqw;letter-spacing:.22em;text-align:center;width:100%}
+.stripes{width:32%;height:2.35cqw;background:linear-gradient(#c84a22 0 24%,transparent 24% 38%,#dfa342 38% 62%,transparent 62% 76%,#266962 76%)}
 .lcd{min-width:0;background:linear-gradient(#050d0e,#12312f);color:var(--cream);border:.55cqw solid #30302c;box-shadow:0 .2cqw #fff2cf,0 -.2cqw .2cqw #907859,inset 0 .3cqw .55cqw #000b;border-radius:.85cqw;padding:.65cqw 1cqw;gap:.7cqw}
 .readout{display:grid;grid-template-columns:60% 40%;align-items:center;position:relative;flex:1;min-width:0;gap:.35cqw 0}
 .readout small{font:bold 1.4cqw monospace;letter-spacing:.1em;color:var(--gold)}
@@ -82,7 +85,7 @@ footer{margin-top:1.2cqw;font-size:clamp(12px,1.3cqw,15px);color:#cee1ce}
 dialog .downloads{gap:.9em 1.25em;margin:1.3em 0;flex-wrap:wrap;font-size:14px}
 a{color:var(--cream);text-underline-offset:.28em;text-decoration-color:#ffffff55}
 a:hover{color:var(--gold)}
-.hint{gap:5px}
+.hint{gap:5px;color:#cee1ce;font-size:clamp(12px,1.35cqw,15px)}
 kbd{font:700 .95em monospace;background:#132c2d;padding:.2em .5em;border:1px solid #699188;border-radius:4px}
 dialog{background:#173b39;color:var(--cream);border:1px solid #68918a;border-radius:12px;width:min(92vw,460px);padding:26px;line-height:1.47}
 dialog::backdrop{background:#010908a8}
@@ -90,20 +93,21 @@ dialog h2{color:var(--gold);font-size:32px;text-shadow:none}
 dialog form{float:right}
 dialog button{font-size:26px;line-height:1}
 dialog small{color:#b5d2c8}
-@media (pointer:coarse){.hint{display:none}footer{justify-content:center}}
+@media (pointer:coarse),(max-width:680px),(orientation:landscape) and (max-height:540px){
+  .hint{display:none}
+  .actions{width:100%;justify-content:space-between}
+}
 @media(max-width:680px) and (orientation:portrait),(max-width:530px){
   main{width:96vw;padding:12px 0}
   body:after{opacity:.3}
   header{margin:0 3% 14px}
-  #help span+span,.hint{display:none}
-  .maker{font-size:15px}
+  .maker{font-size:12px}
   #demo{padding:.62em .9em}
   .metal{grid-template-columns:32cqw 1fr;grid-template-rows:14cqw 17cqw 22cqw;padding-bottom:3.6cqw}
   .picture{grid-row:1/3}
   .title{flex-direction:column;gap:0;justify-content:center}
   h1{font-size:10.2cqw}
-  .stripes{width:93%;height:2cqw;top:1.3cqw}
-  .stripes:after{background:#ecdfc5;top:-.85cqw;left:25%;width:50%;font-size:3cqw;line-height:3.7cqw}
+  .stripes{width:93%;height:2cqw;margin-top:1.6cqw}
   .lcd{margin-top:1cqw}
   .readout{display:flex;flex-direction:column;gap:.3cqw}
   .readout small{font-size:2.45cqw}
@@ -122,11 +126,11 @@ dialog small{color:#b5d2c8}
   .group{display:grid;grid-template-columns:repeat(4,1fr);width:89.6cqw;gap:1.4cqw}
   .group button,output{font-size:3.1cqw;height:9.4cqw;letter-spacing:.01em;border-radius:1cqw}
   output{font-size:4cqw}
-  #keys,#pads{height:clamp(38cqw,27svh,66cqw)}
+  #keys,#pads{height:clamp(38cqw,min(27svh,100svh - 115cqw - 120px),66cqw)}
   #pads{grid-template-columns:repeat(4,1fr);gap:1cqw}
   #pads button{font-size:3.3cqw}
   .white,.black{font-size:2.8cqw;padding-bottom:4cqw}
-  footer{margin:6px 0 0;justify-content:center}
+  footer{margin:4px 0 0;flex-direction:column-reverse;gap:0}
   #releases{font-size:clamp(12px,3.6cqw,15px)}
 }
 @media(orientation:landscape) and (max-height:540px){
@@ -136,9 +140,8 @@ dialog small{color:#b5d2c8}
   .maker{font-size:12px}
   .actions{font-size:12px}
   #demo{padding:.35em .95em}
-  footer{margin-top:2px;justify-content:center}
+  footer{margin-top:2px}
   #releases{min-height:26px;font-size:12px}
-  .hint{display:none}
   .metal{grid-template-columns:19cqw 1fr 39cqw;grid-template-rows:7cqw 10cqw;padding:1cqw 2cqw;gap:.8cqw 1.5cqw}
   .picture{grid-row:1/3;width:17.3cqw;margin:auto}
   .title{grid-column:2}h1{font-size:5.6cqw}
