@@ -12,7 +12,7 @@ Tap a key or press **Play demo**. On a computer, play with **A** through **;** a
 
 Press **Rec** and play for up to a minute. Press **Stop** and **Save WAV** before leaving the page. Your take stays in the browser, which never needs microphone access. The player caches its files for offline use in supported browsers. If an in-app browser blocks sound, open the link in Safari or Chrome.
 
-![Fart Piano on Android in landscape with the demo playing](docs/android.png)
+![Fart Piano in a desktop browser with the A, D and G keys held down](docs/web.png)
 
 ## Android
 
@@ -32,7 +32,7 @@ Download the signed [FartPiano.apk](https://github.com/SLAGPILE/FartPiano/releas
 - **REC** captures up to 60 seconds of the instrument's output in memory. Tap **STOP** and **PLAY** to listen. Use **SAVE WAV** to keep the take before closing the app. The Android document picker lets you choose the destination. Audio is mono, 48 kHz, 16-bit PCM.
 - Tap the toilet artwork for help.
 
-![One-shot pads](docs/pads.png)
+![Fart Piano on Android in landscape with the demo playing](docs/android.png)
 
 The app does not use the microphone or access personal files. A recording only leaves the app if you choose to save it. A storage provider you choose may sync your WAV. The app stops playback when it leaves the foreground.
 
