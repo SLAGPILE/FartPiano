@@ -16,7 +16,14 @@ Press **Rec** and play for up to a minute. Press **Stop** and **Save WAV** befor
 
 ## Android
 
-Install the signed `FartPiano.apk` on Android 8.0 or later. The package ID is `com.slagpile.fartpiano`. It runs offline with no account, ads, analytics or requested permissions.
+Download the signed [FartPiano.apk](https://github.com/SLAGPILE/FartPiano/releases/latest/download/FartPiano.apk) for Android 8.0 or later. The package ID is `com.slagpile.fartpiano`. It runs offline with no account, ads, analytics or requested permissions.
+
+> [!NOTE]
+> You're sideloading this APK from GitHub. Android may ask you to allow your browser or file manager to **Install unknown apps**. If [Samsung Auto Blocker](https://www.samsung.com/us/support/answer/ANS10003636/) blocks installation, you can [play in your browser](https://slagpile.github.io/FartPiano/) or temporarily turn off Auto Blocker.
+>
+> **Keep [Google Play Protect](https://support.google.com/googleplay/answer/2812853?hl=en) on.** It checks sideloaded apps and may offer an extra scan. If it flags the APK as harmful, stop the installation.
+>
+> **After installing or canceling**, turn Auto Blocker back on if you disabled it and turn off **Allow from this source** if you enabled it.
 
 - Play chords with multiple fingers. Slide across the keys, or use **OCT −** and **OCT +** to shift the keyboard. Landscape mode gives you more keys.
 - Tap the display for a preset list or use buttons **01–12**. Switch to **PADS** for one-shot sounds.
