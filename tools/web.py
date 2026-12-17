@@ -69,7 +69,7 @@ def encoded(name):
 page=(web/"index.html").read_text(encoding="utf-8")
 page=re.sub(r'  <link rel="(?:manifest|apple-touch-icon)"[^>]+>\n','',page)
 page=page.replace('./porcelain.webp','data:image/webp;base64,'+encoded('porcelain.webp'))
-page=page.replace('./favicon.png','data:image/png;base64,'+encoded('favicon.png'))
+page=re.sub(r'\./favicon\.png(?:\?v=\d+)?','data:image/png;base64,'+encoded('favicon.png'),page)
 page=page.replace('<link rel="stylesheet" href="./piano.css">','<style>'+(web/'piano.css').read_text(encoding="utf-8")+'</style>')
 # Keep the standalone PCM payload in a predictable, easily audited hex alphabet.
 bank=(web/"bank.bin").read_bytes().hex()

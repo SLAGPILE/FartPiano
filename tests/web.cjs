@@ -150,7 +150,7 @@ async function tests(p,local,open,shot){
       return [icon.naturalWidth,icon.naturalHeight];
     }));
  });
- assert.deepEqual(iconSizes,[[192,192],[512,512],[48,48],[192,192]]);
+ assert.deepEqual(iconSizes,[[192,192],[512,512],[512,512],[48,48],[192,192]]);
  await p.locator('#demo').click();
  await p.waitForTimeout(2350);
  await shown(p,'Tiny Toot');

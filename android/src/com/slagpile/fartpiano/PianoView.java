@@ -354,7 +354,7 @@ final class PianoView extends View {
         if(y>=ky){finger(id,x,y);return;}
         if(x>=edge && x<display.left-6 && y>=10 && y<=display.bottom){
             new AlertDialog.Builder(host).setTitle("Fart Piano  ·  SLAGPILE")
-                .setMessage("Play chords with multiple fingers. Tap PADS for one-shot percussion or the display for a preset list. Drag knobs vertically, or double-tap to reset. FLUSH stops playback.\n\nREC captures up to 60 seconds of the instrument. Use SAVE WAV before closing the app. No microphone, network or account required.\n\nVersion 1.0.1  ·  GNU AGPLv3\nCC0 recordings from Freesound. Credits and license texts are included in the app assets.")
+                .setMessage("Play chords with multiple fingers. Tap PADS for one-shot percussion or the display for a preset list. Drag knobs vertically, or double-tap to reset. FLUSH stops playback.\n\nREC captures up to 60 seconds of the instrument. Use SAVE WAV before closing the app. No microphone, network or account required.\n\nVersion 1.0.2  ·  GNU AGPLv3\nCC0 recordings from Freesound. Credits and license texts are included in the app assets.")
                 .setPositiveButton("Close",null).show();
             return;
         }
