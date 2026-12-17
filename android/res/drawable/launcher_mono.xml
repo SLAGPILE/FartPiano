@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- One-bit silhouette for themed launchers. Keep the octave inside the circular mask. -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M34,53 H74 Q79,53 79,58 V70 Q79,74 75,74 H33 Q29,74 29,70 V58 Q29,53 34,53 Z
+        M34.5,53 V65 H36 V74 H38 V65 H39.5 V53 Z
+        M41.5,53 V65 H43 V74 H45 V65 H46.5 V53 Z
+        M50,53 V74 H52 V53 Z
+        M55.5,53 V65 H57 V74 H59 V65 H60.5 V53 Z
+        M62.5,53 V65 H64 V74 H66 V65 H67.5 V53 Z
+        M69.5,53 V65 H71 V74 H73 V65 H74.5 V53 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M35,35 Q35,32 38,32 H46 Q43,37 45,46 L41,49 H38 Q35,49 35,46 Z
+        M38,36 H42 V39 H38 Z
+        M47,45 C43,21 62,19 61,41 Q52,41 47,45 Z
+        M44,49 C51,41 72,43 72,49 L70,51 H45 Z
+        M50,48 Q57,44 67,48 Z"/>
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M61,42 C60,36 63,34 67,33 C70,32 68,29 65,28 C77,27 74,36 69,37 C65,38 63,38 61,42 Z"/>
+</vector>

@@ -107,6 +107,18 @@ async function tests(p,local,open,shot){
  await p.context().setOffline(true);
  await p.reload();
  await p.locator('#demo:enabled').waitFor();
+ const iconSizes=await p.evaluate(async()=>{
+    const manifest=await (await fetch('./app.webmanifest')).json();
+    const urls=[...manifest.icons.map(i=>i.src),document.querySelector('link[rel=icon]').href,
+                document.querySelector('link[rel=apple-touch-icon]').href];
+    return Promise.all(urls.map(async url=>{
+      const icon=new Image();
+      icon.src=url;
+      await icon.decode();
+      return [icon.naturalWidth,icon.naturalHeight];
+    }));
+ });
+ assert.deepEqual(iconSizes,[[192,192],[512,512],[48,48],[192,192]]);
  await p.locator('#demo').click();
  await p.waitForTimeout(2350);
  await shown(p,'Tiny Toot');

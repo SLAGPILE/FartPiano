@@ -33,6 +33,7 @@ def assemble(temp, sign):
     shutil.copytree(android/"res",resources)
     (resources/"drawable-nodpi").mkdir(exist_ok=True)
     shutil.copyfile(root/"assets/Porcelain.png",resources/"drawable-nodpi/porcelain.png")
+    shutil.copyfile(root/"docs/icon-512.png",resources/"drawable-nodpi/launcher_art.png")
     assets=temp/"assets"
     assets.mkdir()
     shutil.copyfile(root/"assets/bank.bin",assets/"bank.bin")
